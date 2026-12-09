@@ -29,13 +29,3 @@ updates:
     labels:
       - "dependencies"
       - "docker"
-
-  # Helm chart dependencies (if any are declared)
-  - package-ecosystem: "helm"
-    directory: "/helm"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-      - "helm"

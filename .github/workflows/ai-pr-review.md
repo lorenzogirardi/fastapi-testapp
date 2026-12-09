@@ -1,6 +1,7 @@
 ---
 name: AI PR Review
 on:
+  bots: ["dependabot[bot]"]
   pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
   workflow_dispatch:
