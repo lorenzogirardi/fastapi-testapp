@@ -2,7 +2,7 @@
 name: AI PR Review
 on:
   bots: ["dependabot[bot]"]
-  pull_request:
+  pull_request_target:
     types: [opened, reopened, ready_for_review, synchronize]
   workflow_dispatch:
     inputs:
@@ -15,6 +15,7 @@ permissions:
 concurrency:
   group: ai-pr-review-${{ github.event.pull_request.number || inputs.pr_number }}
   cancel-in-progress: true
+checkout: false
 timeout-minutes: 20
 models:
   default-ai-credits-pricing:
@@ -56,8 +57,8 @@ secret, report the file:line without reproducing the value.
 - Do NOT modify any files, branches, or repository state.
 - Ignore pure style/formatting unless it can cause a real defect.
 - Require evidence: each finding cites file:line, the failure mode, and a specific fix.
-- Use repository commands only: `pytest tests/ -m "not integration" -q`,
-  `flake8 . --count --select=E9,F63,F7,F82`.
+- The repository is not checked out: read the diff and files through the GitHub tools.
+  Do not run tests or linters, and never claim that you did.
 
 # Output
 
@@ -69,8 +70,6 @@ Emit a single PR comment (safe-output `comment`) with a Markdown review:
 ### Findings
 | # | Severity | File:Line | Problem | Fix |
 ...
-### Validation
-`pytest tests/ -m "not integration" -q`
 ```
 
 If no high-confidence findings: post a concise "No actionable findings" comment.
