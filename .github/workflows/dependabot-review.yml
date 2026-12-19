@@ -1,0 +1,22 @@
+# Dependabot runs cannot read Actions secrets. This workflow only dispatches
+# AI PR Review on the default branch, which can. It checks out no PR code.
+name: Dependabot review dispatch
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.id == github.repository_id
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run ai-pr-review.lock.yml --ref main -f pr_number="$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}

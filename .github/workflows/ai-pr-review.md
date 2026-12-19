@@ -1,7 +1,7 @@
 ---
 name: AI PR Review
 on:
-  bots: ["dependabot[bot]"]
+  bots: ["github-actions[bot]"]
   pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
   workflow_dispatch:
@@ -33,11 +33,14 @@ network:
     - openrouter.ai
     - python
 safe-outputs:
-  add-comment: null
+  add-comment:
+    target: "*"
   threat-detection: false
 ---
 
 # Task
+
+Pull request to review: #${{ github.event.pull_request.number || github.event.inputs.pr_number }}. Pass it as `item_number` when you post the comment.
 
 You are an automated PR reviewer (read-only). Review the pull request diff for
 high-confidence, actionable engineering problems. Prioritize correctness/regressions,
